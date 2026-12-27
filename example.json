@@ -1,5 +1,5 @@
 {
-  "run": "2aa149402ad94a6ca18050a15a97b3c0",
+  "run": "6670812209a74fb3ac2cad1951ed1f50",
   "day": "2026-12-28",
   "logs": [
     {
@@ -21,6 +21,7 @@
         "unclear": false
       },
       "source": "inspection",
+      "answer": "Inspection costs INR 250.",
       "action": "book",
       "reason": "Confirmed original slot"
     },
@@ -74,6 +75,7 @@
         "unclear": false
       },
       "source": "",
+      "answer": "",
       "action": "hold",
       "reason": "Availability uncertain or changed",
       "human": true,
@@ -97,6 +99,7 @@
         "unclear": false
       },
       "source": "",
+      "answer": "",
       "action": "hold",
       "reason": "Availability uncertain or changed",
       "human": true,
@@ -120,6 +123,7 @@
         "unclear": false
       },
       "source": "",
+      "answer": "",
       "action": "hold",
       "reason": "Requested slot full",
       "human": true,
@@ -143,6 +147,7 @@
         "unclear": false
       },
       "source": "",
+      "answer": "",
       "action": "hold",
       "reason": "Urgent hazard",
       "human": true,
@@ -166,6 +171,7 @@
         "unclear": false
       },
       "source": "",
+      "answer": "",
       "action": "hold",
       "reason": "I don't know that answer",
       "human": true,

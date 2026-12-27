@@ -2,6 +2,17 @@
 
 A text simulation for tomorrow’s appliance visits. All customers are invented IDs. No telephone service, real messages, paid models or API keys are needed for the default demo. AI assistance disclosure: OpenAI Codex implemented the code, wrote tests and documentation, ran the cloud checks and generated the captioned demo. The candidate must review and explain it before submission.
 
+## What to inspect
+
+| Requirement | Entry point | Evidence |
+|---|---|---|
+| Keypad, details, FAQ, human review | python main.py --call | [Full mock day](example.json) |
+| Schedule and FIFO backfill | python main.py | [Flow and integration design](DESIGN.md) |
+| Eight edge cases and bilingual extraction | python -m pytest -v | [24 checks](tests.txt) and [10 samples](samples.jsonl) |
+| Reservations and audit trail | python main.py --db then python check_db.py | [Server results](db-results.txt) |
+| Local trace summaries | python traces.py | [Success and error](local-traces.json) |
+| Hosted LangSmith links | python traces.py --hosted | Pending authorized workspace |
+
 ## Run from this directory
 
 Use Python 3.12. In Windows PowerShell run these commands. If activation is restricted, use .\.venv\Scripts\python.exe wherever the subsequent examples use python.
@@ -26,9 +37,10 @@ python -m pip install -r requirements.txt
 python main.py
 python main.py --call
 python -m pytest -v
+python traces.py
 ```
 
-The batch deliberately concentrates eight exceptional calls in one day. See example.json for the complete output. Interactive mode replaces only customer 1's call and leaves nine pending reservations. Press Enter for silence or type a key or opt-out. For 1 or 3 enter one line such as “AC leaking, near park, 09” or “फ्रिज खराब, मंदिर के पास, शाम”. Use comma-separated clauses and 09, 11, 14 or 16. Each invocation creates an independent snapshot in output/. Times are IST. A hold reserves capacity but must never be dispatched automatically. Standbys are assumed pre-approved for any released slot.
+The batch deliberately concentrates eight exceptional calls in one day. See example.json for the complete output. Interactive mode replaces only customer 1's call and leaves nine pending reservations. Press Enter for silence or type a key or opt-out. For 1 or 3 enter one line such as “AC leaking, near park, 09” or “फ्रिज खराब, मंदिर के पास, शाम”. Try “AC leaking near park at 16” or “फ्रिज खराब है मंदिर के पास शाम”. Comma-separated clauses and explicit 09, 11, 14 or 16 are most reliable. A bare address number such as “near gate 09” is insufficient to choose a time. The rule set covers common phrases only. Use mock details exclusively. Each invocation creates an independent snapshot in output/. Times are IST. A hold reserves capacity but must never be dispatched automatically. Standbys are assumed pre-approved for any released slot.
 
 ## Database demo
 
@@ -54,6 +66,7 @@ Wait for both servers, then run once per fresh demo day
 
 ```sh
 python main.py --db
+python check_db.py
 docker compose exec -T postgres psql -U postgres repairflow -c "SELECT * FROM final_schedule ORDER BY tech,slot"
 docker compose exec -T mongo mongosh repairflow --quiet --eval "db.calls.find({human:true},{customer:1,reason:1}).toArray()"
 ```
@@ -62,10 +75,14 @@ The CLI executes schema.sql and tomorrow.sql, prints the board ordered by techni
 
 PostgreSQL enforces the reservation and customer uniqueness rules even when writers race. A connection context commits all SQL changes together or rolls them back. MongoDB keeps variable-length transcripts and nested extraction and decision fields together for review. SQL also keeps call payloads for recovery. The two databases do not share an atomic transaction. An audit failure requires replay of the saved documents with the same run/customer IDs. There is no automatic retry worker.
 
+## Trace privacy
+
+The default python traces.py captures two parent summaries locally via the LangSmith SDK. A regression test blocks socket connections and DNS during this command. Keep LOCAL_MODEL and global tracing variables unset for the offline demo. Hosted mode enables child spans, including mock transcripts. Configure tracing only in the shell used for that run.
+
 ## Optional runs
 
 * Local inference: install langchain-ollama separately, run Ollama locally with a previously downloaded JSON-capable model and set LOCAL_MODEL to its local tag. The prompt and parser stay the same. The default FakeListLLM returns rule-generated JSON. This tests wiring and policy, not general language intelligence. Retrieval matches a short bilingual FAQ by pattern and injects the fact into the extraction prompt. The response copies the retrieved sentence verbatim to avoid invented prices.
-* Traces: use a permitted LangSmith workspace with available free quota. Configure LANGSMITH_API_KEY privately through the shell or secret manager, LANGSMITH_PROJECT=repairflow-demo and LANGSMITH_TRACING=true. Run python traces.py with mock data only. Open that project, filter for “RepairFlow booking attempt”, inspect both parent traces and children. Save the two run links privately for authorized reviewers. The first returns a booking. The second raises a deliberate business exception after a wrong-key handoff. The graph itself handled it normally. Verify traces in the dashboard and disable tracing afterward. No hosted links are claimed.
+* Traces: use a permitted LangSmith workspace with available free quota. Configure LANGSMITH_API_KEY privately through the shell or secret manager, LANGSMITH_PROJECT=repairflow-demo and LANGSMITH_TRACING=true. Run python traces.py --hosted with mock data only. Open that project, filter for “RepairFlow booking attempt”, inspect both parent traces and children. Save the two run links privately for authorized reviewers. The first returns a booking. The second raises a deliberate business exception after a wrong-key handoff. The graph itself handled it normally. Verify traces in the dashboard and disable tracing afterward. No hosted links are claimed.
 * Verified on Linux with Python 3.12, standalone PostgreSQL and MongoDB 7, including a forced duplicate and rollback. See tests.txt. Windows, Docker Compose, Ollama and hosted traces remain unverified.
 
 Read [the one-page design](DESIGN.md) and [the review guide](REVIEW.md). The separate silent three-minute video uses captured outputs. Keep credentials, real data and original correspondence out of Git.

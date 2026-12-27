@@ -1,9 +1,4 @@
-waiting for server to start.... done
-server started
-about to fork child process, waiting until server is ready for connections.
-forked process: 39
-child process started successfully, parent exiting
-RepairFlow AI  |  IST 2026-12-28 output/2aa149402ad94a6ca18050a15a97b3c0.json
+RepairFlow AI  |  IST 2026-12-28 output/6670812209a74fb3ac2cad1951ed1f50.json
 C01  T1/09  book   Confirmed original slot
 C02  T2/09  hold   Invalid key
 C03  T3/09  hold   No answer
@@ -16,8 +11,8 @@ C09  T3/14  hold   Contact blocked, review visit without calling
 C10  -----  cancel Customer pressed 2
 C11  T1/16  fill   Next pre-approved standby
 [('T1', 9, 1, 'book'), ('T1', 11, 4, 'hold'), ('T1', 14, 7, 'hold'), ('T1', 16, 11, 'fill'), ('T2', 9, 2, 'hold'), ('T2', 11, 5, 'hold'), ('T2', 14, 8, 'hold'), ('T3', 9, 3, 'hold'), ('T3', 11, 6, 'hold'), ('T3', 14, 9, 'hold')]
-{'_id': '2aa149402ad94a6ca18050a15a97b3c0-1', 'customer': 1, 'key': '1', 'text': 'AC not cooling, near Park, 09, inspection fee?', 'transcript': ['Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.', '1', 'Thanks for confirming. What appliance problem, address landmark and preferred slot (09/11/14/16)?', 'AC not cooling, near Park, 09, inspection fee?', 'Inspection costs INR 250.', 'Booked T1/09'], 'extracted': {'problem': 'ac not cooling', 'landmark': 'near park', 'slot': '09', 'unclear': False}, 'source': 'inspection', 'action': 'book', 'reason': 'Confirmed original slot', 'day': '2026-12-28', 'position': 'T1/09'}
+{'_id': '6670812209a74fb3ac2cad1951ed1f50-1', 'customer': 1, 'key': '1', 'text': 'AC not cooling, near Park, 09, inspection fee?', 'transcript': ['Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.', '1', 'Thanks for confirming. What appliance problem, address landmark and preferred slot (09/11/14/16)?', 'AC not cooling, near Park, 09, inspection fee?', 'Inspection costs INR 250.', 'Booked T1/09'], 'extracted': {'problem': 'ac not cooling', 'landmark': 'near park', 'slot': '09', 'unclear': False}, 'source': 'inspection', 'answer': 'Inspection costs INR 250.', 'action': 'book', 'reason': 'Confirmed original slot', 'day': '2026-12-28', 'position': 'T1/09'}
 Human queue [2, 3, 4, 5, 6, 7, 8, 9]
-PASS duplicate rejected and rollback verified
-waiting for server to shut down.... done
-server stopped
+PASS final_schedule_pkey duplicate rejected and rollback verified
+PASS final_schedule_day_customer_key duplicate rejected and rollback verified
+PASS MongoDB document and eight handoffs

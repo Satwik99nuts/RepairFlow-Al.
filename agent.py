@@ -29,6 +29,7 @@ class Call(TypedDict, total=False):
     transcript: list[str]
     extracted: dict
     source: str
+    answer: str
     action: str
     reason: str
     human: bool
@@ -46,25 +47,41 @@ def route(s):
     return "details" if s["key"] in ("1", "3") else "decision"
 
 
+def preferred_time(text):
+    """Only use a bare number in a separate time clause or after a time cue."""
+    text = text.translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+    if re.search(r"\d:\d{2}(?<!:00)|\b(?:9|11)\s*pm|(?:2|4)\s*am", text):
+        return ""
+    patterns = {
+        "09": r"morning|सुबह|नौ बजे",
+        "11": r"ग्यारह",
+        "14": r"दोपहर|दो बजे|\b2\s*pm\b",
+        "16": r"evening|शाम|चार बजे|\b4\s*pm\b",
+    }
+    matches = {slot for slot, pattern in patterns.items() if re.search(pattern, text)}
+    for number in re.findall(
+        r"(?:^|[,;।]\s*|\b(?:at|by|slot|or)\s+)(0?9|11|14|16)(?=\b)", text
+    ):
+        matches.add(number.zfill(2))
+    return next(iter(matches)) if len(matches) == 1 else ""
+
+
 def parse(text):
-    # Small bilingual vocabulary for a predictable offline demonstration.
-    slots = [v for v, pattern in zip(SLOTS, (
-        r"\b0?9\b|morning|सुबह", r"\b11\b|ग्यारह",
-        r"\b14\b|2 pm|दोपहर", r"\b16\b|4 pm|शाम"
-    )) if re.search(pattern, text)]
-    parts = re.split(r"[,;।]", text)
-    problem = parts[0].strip() if re.search(
-        r"leak|cool|noise|broken|won't|not working|खराब|पानी|ठंड|आवाज़", parts[0]) else ""
+    # Support punctuation and common connected phrases, preserving original words.
+    parts = re.split(
+        r"[,;।]|\s+(?=near |beside |opposite |at \d|in the morning|in the evening)"
+        r"|(?<=के पास)\s+|(?<=सामने)\s+|(?<=खराब है)\s+", text)
+    problem = next((p.strip() for p in parts if re.search(
+        r"leak|cool|noise|broken|won't|not working|खराब|पानी|ठंड|आवाज़", p)), "")
     landmark = next((p.strip() for p in parts if re.search(
-        r"near |beside |opposite |के पास|सामने", p)), "")
-    return Details(problem=problem, landmark=landmark,
-                   slot=slots[0] if len(slots) == 1 else "")
+        r"(?:near |beside |opposite )\S|.+के पास|.+सामने", p)), "")
+    return Details(problem=problem, landmark=landmark, slot=preferred_time(text))
 
 
 FAQ = {
-    "inspection": ("inspection fee|visit charge|जांच शुल्क", "Inspection costs INR 250."),
+    "inspection": ("inspection (?:fee|cost|charge)|visit charge|जांच शुल्क|जाँच शुल्क", "Inspection costs INR 250."),
     "hours": ("working hours|opening hours|काम का समय", "Service hours are 09:00 to 18:00 IST."),
-    "cleaning": ("filter cleaning price|filter cleaning cost", "Filter cleaning costs INR 400.")
+    "cleaning": ("filter cleaning price|filter cleaning cost|फिल्टर सफाई का शुल्क", "Filter cleaning costs INR 400.")
 }
 
 
@@ -95,27 +112,33 @@ def details(s):
             dict(schema=parser.get_format_instructions(), fact=fact, text=text))
     except Exception:
         return {"extracted": {}, "reason": "Extraction failed"}
-    return {"extracted": data.model_dump(), "source": source,
+    # The model cannot choose an unsupported time or invent unspoken fields.
+    if (data.slot != preferred_time(text) or
+            any(value.lower() not in text for value in (data.problem, data.landmark))):
+        data.unclear = True
+    return {"extracted": data.model_dump(), "source": source, "answer": fact,
             "transcript": s["transcript"] + ([fact] if fact else [])}
 
 
 def decision(s):
     t = (s["key"] + " " + s["text"]).lower()
     d = s.get("extracted", {})
-    stop = bool(re.search("do not call|don't call|stop calling|कॉल मत|फोन मत", t))
+    stop = bool(re.search("do not call|don't call|stop calling|don’t call|कॉल मत|फोन मत|फ़ोन मत|कॉल न करें|फोन न करें", t))
     reason = s.get("reason")
-    if re.search("burning|smoke|sparks|जलने|धुआ", t):
+    if re.search("burning|smoke|spark|जलने|जल रहा|धुआ|धुँआ|चिंगारी", t):
         reason = "Urgent hazard"
     elif stop:
         reason = "Contact blocked, review visit without calling"
-    elif re.search("not be home|won't be home|cancel|नहीं रह|maybe|शायद|after lunch", t):
+    elif re.search("not be home|not at home|won.t be home|cancel|नहीं रह|नहीं हूँ|maybe|शायद|after lunch|not sure|next week|परसों|day after tomorrow", t):
         reason = "Availability uncertain or changed"
     elif s["key"] == "2":
         return {"action": "cancel", "reason": "Customer pressed 2"}
     elif s["key"] not in ("1", "3"):
         reason = "Invalid key" if s["key"] else "No answer"
-    elif re.search(r"repair cost|repair price|मरम्मत|कितना खर्च", t) or (
-        not s.get("source") and re.search(r"\?|how much|cost|price|कितना", t)):
+    elif (t.count("?") > 1 or re.search(
+            r"repair (?:cost|price)|मरम्मत|कितना खर्च|warranty|वारंटी|parts? (?:cost|price)", t)
+          or (not s.get("source") and re.search(
+              r"\?|how much|cost|price|कितना|charge|fee|शुल्क|what is|when will", t))):
         reason = "I don't know that answer"
     elif not reason and (d.get("unclear") or not all(
             d.get(k, "").strip() for k in ("problem", "landmark", "slot"))):

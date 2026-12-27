@@ -1,0 +1,12 @@
+[
+  {
+    "name": "RepairFlow booking attempt",
+    "status": "success",
+    "result": "Confirmed original slot"
+  },
+  {
+    "name": "RepairFlow booking attempt",
+    "status": "error",
+    "result": "ValueError: Booking declined: Invalid key"
+  }
+]

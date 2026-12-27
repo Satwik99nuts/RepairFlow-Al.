@@ -14,7 +14,7 @@ Run python main.py --call. Press 3 and enter “फ्रिज खराब, �
 
 * Call is a TypedDict describing the shared record. Partial fields are allowed because nodes add them progressively. Details is a Pydantic model that checks runtime field types and constrains the slot. Type hints alone cannot ensure a customer really meant a given time.
 * build registers four Python functions as LangGraph nodes and compiles app once. START always reaches calling. It records the menu, raw response, acknowledgement and text. route directs 1 and 3 to details and everything else to decision. The graph merges each node's returned fields into the record.
-* parse lowercases via its caller, looks for known appliance symptoms in clause one, finds a landmark clause and accepts exactly one matching time bucket. Here the normalized slot is 16. samples.jsonl is a set of examples with expected outputs, never training data. Try two time buckets to see the empty slot fallback.
+* parse lowercases via its caller, separates clauses and common connectors, then looks for known appliance symptoms and a landmark. preferred_time normalizes Devanagari digits and requires a single time bucket. Bare numeric slots need a clause boundary or time cue. A model result that conflicts with this checker or invents a problem or landmark is marked unclear. Here the normalized slot is 16. samples.jsonl is a set of examples with expected outputs, never training data. Try two time buckets to see the empty slot fallback.
 * retrieve searches three FAQ patterns for a source name and fact. details inserts that context and the untrusted reply in a chat prompt. The pipe operator connects prompt, model and JSON parser. In default mode parse supplies the fake model's answer. The optional Ollama branch asks a real local model. The FAQ reply is copied directly, so the fee cannot drift during generation. This is narrow keyword retrieval with prompt augmentation. There is no vector index or open-ended answer synthesis.
 * decision prioritizes hazards, opt-out, changed intent, cancellation, invalid keys, unsupported questions, missing details and capacity checks. An extraction exception carries a failure reason. The conditional lambda ends book/cancel paths and routes holds to handoff. handoff adds a flag and review message. A staff member must act separately. An urgent opt-out retains the suppression flag.
 * A valid slot different from the original is treated as permission to move even after key 1. Key 3 with the same slot keeps the reservation. In production ask for explicit confirmation before a move.
@@ -29,7 +29,7 @@ Trace the Hindi example. T1/16 belongs to C10. The next free evening technician 
 
 Run the README database commands in a fresh demo environment. database.save maps logs by customer and builds Mongo documents with stable IDs for this run. It creates SQL tables, writes customers, waitlist, visits, technicians, assignments and responses in one transaction and queries tomorrow in India time. The SQL reservation key prevents two customers sharing a position. A separate unique constraint prevents a customer occupying two positions that day. A foreign key requires the visit to exist.
 
-Reproduce the rollback in the PostgreSQL console on the demo data only. Run statements one at a time. Expect a duplicate key error and false after rollback.
+Run python check_db.py after the batch database demo. Its check function confirms ten responses, saved suppression, both uniqueness constraints and MongoDB handoffs. It uses nested transactions so an expected failure rolls back the flag update. The enclosing test transaction always rolls back. Reproduce the rollback in the PostgreSQL console on the demo data only. Run statements one at a time. Expect a duplicate key error and false after rollback.
 
 ```sql
 BEGIN;
@@ -60,7 +60,7 @@ test_day checks the known fee, cancellation, replacement and uniqueness. test_mo
 
 ## Minutes 17–20 · Show observability and answer questions
 
-Follow README tracing steps. In traces.py, attempt wraps one simulated call. The first returns its row. The second intentionally raises ValueError when the agent cannot book. The outer handler prints the error and waits for tracer uploads. Explain why the red parent run can contain a successful handoff. Never present local logs as hosted traces.
+Run python traces.py first. run_pair sets the tracing mode and capture records each parent outcome via the SDK end callback. The local client disables batching and points at an unused loopback endpoint as a precaution. Child tracing is disabled locally. test_regressions.py verifies the command needs no sockets and covers connected phrases, ambiguous times, changed dates, mixed questions and FIFO reuse. For actual hosted runs follow README tracing steps with --hosted. In traces.py, attempt wraps one simulated call. The first returns its row. The second intentionally raises ValueError when the agent cannot book. The outer handler accepts only that expected failure and waits for uploads in hosted mode. Explain why the red parent run can contain a successful handoff. Never present local logs as hosted traces.
 
 **Why use LangGraph?** The next operation depends on state. Explicit edges make it possible to inspect which inputs skipped extraction and which reached review.
 
