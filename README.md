@@ -1,0 +1,71 @@
+# RepairFlow AI
+
+A text simulation for tomorrow’s appliance visits. All customers are invented IDs. No telephone service, real messages, paid models or API keys are needed for the default demo. AI assistance disclosure: OpenAI Codex implemented the code, wrote tests and documentation, ran the cloud checks and generated the captioned demo. The candidate must review and explain it before submission.
+
+## Run from this directory
+
+Use Python 3.12. In Windows PowerShell run these commands. If activation is restricted, use .\.venv\Scripts\python.exe wherever the subsequent examples use python.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+$env:PYTHONUTF8="1"
+```
+
+Linux or cloud shell
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Then on either system, with LOCAL_MODEL and LANGSMITH_TRACING unset
+
+```sh
+python -m pip install -r requirements.txt
+python main.py
+python main.py --call
+python -m pytest -v
+```
+
+The batch deliberately concentrates eight exceptional calls in one day. See example.json for the complete output. Interactive mode replaces only customer 1's call and leaves nine pending reservations. Press Enter for silence or type a key or opt-out. For 1 or 3 enter one line such as “AC leaking, near park, 09” or “फ्रिज खराब, मंदिर के पास, शाम”. Use comma-separated clauses and 09, 11, 14 or 16. Each invocation creates an independent snapshot in output/. Times are IST. A hold reserves capacity but must never be dispatched automatically. Standbys are assumed pre-approved for any released slot.
+
+## Database demo
+
+Optional Docker Compose on an isolated development machine. Use fresh disposable databases. Set RF_PASSWORD to a new URL-safe disposable value locally before starting. Keep the unauthenticated MongoDB port local. In Bash use
+
+```sh
+export RF_PASSWORD=$(python -c 'import secrets;print(secrets.token_hex(16))')
+docker compose up -d
+export PG_DSN="postgresql://postgres:$RF_PASSWORD@127.0.0.1:55432/repairflow"
+export MONGO_URI=mongodb://127.0.0.1:27027
+```
+
+Or in PowerShell
+
+```powershell
+$env:RF_PASSWORD=[guid]::NewGuid().ToString("N")
+docker compose up -d
+$env:PG_DSN="postgresql://postgres:$($env:RF_PASSWORD)@127.0.0.1:55432/repairflow"
+$env:MONGO_URI="mongodb://127.0.0.1:27027"
+```
+
+Wait for both servers, then run once per fresh demo day
+
+```sh
+python main.py --db
+docker compose exec -T postgres psql -U postgres repairflow -c "SELECT * FROM final_schedule ORDER BY tech,slot"
+docker compose exec -T mongo mongosh repairflow --quiet --eval "db.calls.find({human:true},{customer:1,reason:1}).toArray()"
+```
+
+The CLI executes schema.sql and tomorrow.sql, prints the board ordered by technician, reads one Mongo document and lists handoffs. See db-results.txt. A second same-day snapshot conflicts deliberately. Use docker compose down only when ready to discard these disposable containers. The sample uses no named volumes.
+
+PostgreSQL enforces the reservation and customer uniqueness rules even when writers race. A connection context commits all SQL changes together or rolls them back. MongoDB keeps variable-length transcripts and nested extraction and decision fields together for review. SQL also keeps call payloads for recovery. The two databases do not share an atomic transaction. An audit failure requires replay of the saved documents with the same run/customer IDs. There is no automatic retry worker.
+
+## Optional runs
+
+* Local inference: install langchain-ollama separately, run Ollama locally with a previously downloaded JSON-capable model and set LOCAL_MODEL to its local tag. The prompt and parser stay the same. The default FakeListLLM returns rule-generated JSON. This tests wiring and policy, not general language intelligence. Retrieval matches a short bilingual FAQ by pattern and injects the fact into the extraction prompt. The response copies the retrieved sentence verbatim to avoid invented prices.
+* Traces: use a permitted LangSmith workspace with available free quota. Configure LANGSMITH_API_KEY privately through the shell or secret manager, LANGSMITH_PROJECT=repairflow-demo and LANGSMITH_TRACING=true. Run python traces.py with mock data only. Open that project, filter for “RepairFlow booking attempt”, inspect both parent traces and children. Save the two run links privately for authorized reviewers. The first returns a booking. The second raises a deliberate business exception after a wrong-key handoff. The graph itself handled it normally. Verify traces in the dashboard and disable tracing afterward. No hosted links are claimed.
+* Verified on Linux with Python 3.12, standalone PostgreSQL and MongoDB 7, including a forced duplicate and rollback. See tests.txt. Windows, Docker Compose, Ollama and hosted traces remain unverified.
+
+Read [the one-page design](DESIGN.md) and [the review guide](REVIEW.md). The separate silent three-minute video uses captured outputs. Keep credentials, real data and original correspondence out of Git.

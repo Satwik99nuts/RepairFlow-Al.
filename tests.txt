@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+collecting ... collected 11 items
+
+test_flow.py::test_required[2-Invalid key] PASSED                        [  9%]
+test_flow.py::test_required[3-No answer] PASSED                          [ 18%]
+test_flow.py::test_required[4-Availability uncertain or changed] PASSED  [ 27%]
+test_flow.py::test_required[5-Availability uncertain or changed] PASSED  [ 36%]
+test_flow.py::test_required[6-Requested slot full] PASSED                [ 45%]
+test_flow.py::test_required[7-Urgent hazard] PASSED                      [ 54%]
+test_flow.py::test_required[8-I don't know that answer] PASSED           [ 63%]
+test_flow.py::test_required[9-Contact blocked, review visit without calling] PASSED [ 72%]
+test_flow.py::test_day PASSED                                            [ 81%]
+test_flow.py::test_move PASSED                                           [ 90%]
+test_flow.py::test_samples PASSED                                        [100%]
+
+============================== 11 passed in 1.61s ==============================

@@ -1,0 +1,10 @@
+{"reply": "AC leaking, near Park, 09", "expected": {"problem": "ac leaking", "landmark": "near park", "slot": "09", "unclear": false}}
+{"reply": "fridge not cooling, beside school, 11", "expected": {"problem": "fridge not cooling", "landmark": "beside school", "slot": "11", "unclear": false}}
+{"reply": "washer broken, near gate, 2 pm", "expected": {"problem": "washer broken", "landmark": "near gate", "slot": "14", "unclear": false}}
+{"reply": "fan noise, opposite bank, 4 pm", "expected": {"problem": "fan noise", "landmark": "opposite bank", "slot": "16", "unclear": false}}
+{"reply": "oven not working, near mall, morning", "expected": {"problem": "oven not working", "landmark": "near mall", "slot": "09", "unclear": false}}
+{"reply": "फ्रिज खराब, मंदिर के पास, शाम", "expected": {"problem": "फ्रिज खराब", "landmark": "मंदिर के पास", "slot": "16", "unclear": false}}
+{"reply": "पानी टपकता है, स्कूल के सामने, सुबह", "expected": {"problem": "पानी टपकता है", "landmark": "स्कूल के सामने", "slot": "09", "unclear": false}}
+{"reply": "पंखा खराब, बैंक के पास, ग्यारह", "expected": {"problem": "पंखा खराब", "landmark": "बैंक के पास", "slot": "11", "unclear": false}}
+{"reply": "एसी खराब, पार्क के पास, दोपहर", "expected": {"problem": "एसी खराब", "landmark": "पार्क के पास", "slot": "14", "unclear": false}}
+{"reply": "मशीन खराब, गेट के पास, 16", "expected": {"problem": "मशीन खराब", "landmark": "गेट के पास", "slot": "16", "unclear": false}}
