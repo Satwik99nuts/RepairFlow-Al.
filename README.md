@@ -82,7 +82,19 @@ The default python traces.py captures two parent summaries locally via the LangS
 ## Optional runs
 
 * Local inference: install langchain-ollama separately, run Ollama locally with a previously downloaded JSON-capable model and set LOCAL_MODEL to its local tag. The prompt and parser stay the same. The default FakeListLLM returns rule-generated JSON. This tests wiring and policy, not general language intelligence. Retrieval matches a short bilingual FAQ by pattern and injects the fact into the extraction prompt. The response copies the retrieved sentence verbatim to avoid invented prices.
-* Traces: use a permitted LangSmith workspace with available free quota. Configure LANGSMITH_API_KEY privately through the shell or secret manager, LANGSMITH_PROJECT=repairflow-demo and LANGSMITH_TRACING=true. Run python traces.py --hosted with mock data only. Open that project, filter for “RepairFlow booking attempt”, inspect both parent traces and children. Save the two run links privately for authorized reviewers. The first returns a booking. The second raises a deliberate business exception after a wrong-key handoff. The graph itself handled it normally. Verify traces in the dashboard and disable tracing afterward. No hosted links are claimed.
 * Verified on Linux with Python 3.12, standalone PostgreSQL and MongoDB 7, including a forced duplicate and rollback. See tests.txt. Windows, Docker Compose, Ollama and hosted traces remain unverified.
+
+## Capture the two hosted traces
+
+1. Start a fresh terminal in this directory and activate the virtual environment. Leave LOCAL_MODEL unset. Run `python traces.py` first. Expect one success and one invalid-key error. These are local summaries only.
+2. Use an authorized [LangSmith workspace](https://smith.langchain.com/) with available free quota. In **Settings → API Keys**, create a personal access token with the intended default workspace, if permitted. Follow [LangSmith’s key instructions](https://docs.langchain.com/langsmith/create-account-api-key). Stop if billing, a new account or additional permission is required.
+3. In a private interactive terminal, run the command below. It starts `python traces.py --hosted` in a child process with the required environment. Enter the key only at the hidden prompt. Never paste it into chat, the command itself, Git or a recording. Use your workspace’s configured endpoint if outside the default region.
+
+```sh
+python -c "import getpass,os,subprocess,sys,warnings; warnings.simplefilter('error',getpass.GetPassWarning); env=dict(os.environ,LANGSMITH_TRACING='true',LANGSMITH_PROJECT='repairflow-demo',LANGSMITH_API_KEY=getpass.getpass('LangSmith key: ')); sys.exit(subprocess.call([sys.executable,'traces.py','--hosted'],env=env))"
+```
+
+4. In **repairflow-demo**, find the latest two **RepairFlow booking attempt** parent runs. Check timestamps and expand the graph steps. The success should show customer 1 keeping T1/09. The failed wrapper should show **Booking declined: Invalid key** after the graph handles key 7. The wrapper deliberately reports the declined booking as an error.
+5. Copy each parent run’s URL into private submission notes. Check that the intended reviewer can open both. A local summary or a zero exit code alone cannot confirm upload. If the runs are missing, check the workspace, region and upload warnings before retrying. Revoke any disposable key after verification.
 
 Read [the one-page design](DESIGN.md) and [the review guide](REVIEW.md). The separate silent three-minute video uses captured outputs. Keep credentials, real data and original correspondence out of Git.
