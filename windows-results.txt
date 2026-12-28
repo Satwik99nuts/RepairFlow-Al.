@@ -1,0 +1,217 @@
+--- pytest ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 46 items
+
+test_flow.py::test_required[2-Invalid key] PASSED                        [  2%]
+test_flow.py::test_required[3-No answer] PASSED                          [  4%]
+test_flow.py::test_required[4-Availability uncertain or changed] PASSED  [  6%]
+test_flow.py::test_required[5-Availability uncertain or changed] PASSED  [  8%]
+test_flow.py::test_required[6-Requested slot full] PASSED                [ 10%]
+test_flow.py::test_required[7-Urgent hazard] PASSED                      [ 13%]
+test_flow.py::test_required[8-I don't know that answer] PASSED           [ 15%]
+test_flow.py::test_required[9-Contact blocked, review visit without calling] PASSED [ 17%]
+test_flow.py::test_day PASSED                                            [ 19%]
+test_flow.py::test_move PASSED                                           [ 21%]
+test_flow.py::test_samples PASSED                                        [ 23%]
+test_regressions.py::test_conflicting_or_unsupported_time[09:00 pm] PASSED [ 26%]
+test_regressions.py::test_conflicting_or_unsupported_time[09 or 17] PASSED [ 28%]
+test_regressions.py::test_conflicting_or_unsupported_time[09-11] PASSED  [ 30%]
+test_regressions.py::test_conflicting_or_unsupported_time[09, 17] PASSED [ 32%]
+test_regressions.py::test_conflicting_or_unsupported_time[09, not tomorrow] PASSED [ 34%]
+test_regressions.py::test_conflicting_or_unsupported_time[09, \u0915\u0932 \u0928\u0939\u0940\u0902] PASSED [ 36%]
+test_regressions.py::test_conflicting_or_unsupported_time[09, after 11] PASSED [ 39%]
+test_regressions.py::test_conflicting_or_unsupported_time[09, 4 am] PASSED [ 41%]
+test_regressions.py::test_conflicting_or_unsupported_time[09:15] PASSED  [ 43%]
+test_regressions.py::test_exact_times[9am-09] PASSED                     [ 45%]
+test_regressions.py::test_exact_times[4:00 pm-16] PASSED                 [ 47%]
+test_regressions.py::test_exact_times[\u0967\u096c:\u0966\u0966-16] PASSED [ 50%]
+test_regressions.py::test_mixed_request_has_no_partial_quote[inspection fee and motor replacement price?] PASSED [ 52%]
+test_regressions.py::test_mixed_request_has_no_partial_quote[inspection fee and working hours?] PASSED [ 54%]
+test_regressions.py::test_mixed_request_has_no_partial_quote[filter cleaning cost and warranty?] PASSED [ 56%]
+test_regressions.py::test_mixed_request_has_no_partial_quote[\u091c\u093e\u0902\u091a \u0936\u0941\u0932\u094d\u0915 \u0914\u0930 \u092e\u0930\u092e\u094d\u092e\u0924 \u0915\u093e \u0916\u0930\u094d\u091a?] PASSED [ 58%]
+test_regressions.py::test_supported_question PASSED                      [ 60%]
+test_regressions.py::test_suppression_with_hazard[never call me again] PASSED [ 63%]
+test_regressions.py::test_suppression_with_hazard[\u092b\u094b\u0928 \u092e\u0924 \u0915\u0930\u0928\u093e] PASSED [ 65%]
+test_regressions.py::test_suppression_with_hazard[don't call] PASSED     [ 67%]
+test_regressions.py::test_stop_overrides_complete_details PASSED         [ 69%]
+test_regressions.py::test_waitlist_exhaustion PASSED                     [ 71%]
+test_regressions.py::test_move_in_either_language[AC leaking near park at 16] PASSED [ 73%]
+test_regressions.py::test_move_in_either_language[\u092b\u094d\u0930\u093f\u091c \u0916\u0930\u093e\u092c \u0939\u0948 \u092e\u0902\u0926\u093f\u0930 \u0915\u0947 \u092a\u093e\u0938 \u0936\u093e\u092e] PASSED [ 76%]
+test_regressions.py::test_move_in_either_language[\u092b\u094d\u0930\u093f\u091c \u0916\u0930\u093e\u092c, \u092e\u0902\u0926\u093f\u0930 \u0915\u0947 \u092a\u093e\u0938, \u0967\u096c] PASSED [ 78%]
+test_regressions.py::test_do_not_guess[AC leaking, near gate 09] PASSED  [ 80%]
+test_regressions.py::test_do_not_guess[AC leaking, near bank, 09 or 11] PASSED [ 82%]
+test_regressions.py::test_do_not_guess[AC leaking, near bank, 09:30] PASSED [ 84%]
+test_regressions.py::test_do_not_guess[AC leaking, near bank, 09, next week] PASSED [ 86%]
+test_regressions.py::test_do_not_guess[AC leaking, near bank, 09, inspection fee? warranty?] PASSED [ 89%]
+test_regressions.py::test_do_not_guess[\u092b\u094d\u0930\u093f\u091c \u0916\u0930\u093e\u092c, \u092e\u0902\u0926\u093f\u0930 \u0915\u0947 \u092a\u093e\u0938, \u0938\u0941\u092c\u0939, \u0915\u0949\u0932 \u092e\u0924 \u0915\u0930\u0928\u093e] PASSED [ 91%]
+test_regressions.py::test_do_not_guess[\u092b\u094d\u0930\u093f\u091c \u0916\u0930\u093e\u092c, \u092e\u0902\u0926\u093f\u0930 \u0915\u0947 \u092a\u093e\u0938, \u0938\u0941\u092c\u0939, \u091a\u093f\u0902\u0917\u093e\u0930\u0940] PASSED [ 93%]
+test_regressions.py::test_reused_vacancy_and_fifo PASSED                 [ 95%]
+test_regressions.py::test_grounding PASSED                               [ 97%]
+test_regressions.py::test_local_trace_pair_without_network PASSED        [100%]
+
+============================= 46 passed in 2.90s ==============================
+--- day ---
+RepairFlow AI  |  IST 2026-12-29 output\500a72f156ac4c85b18c73e938e9c641.json
+C01  T1/09  book   Confirmed original slot
+C02  T2/09  hold   Invalid key
+C03  T3/09  hold   No answer
+C04  T1/11  hold   Availability uncertain or changed
+C05  T2/11  hold   Availability uncertain or changed
+C06  T3/11  hold   Requested slot full
+C07  T1/14  hold   Urgent hazard
+C08  T2/14  hold   I don't know that answer
+C09  T3/14  hold   Contact blocked, review visit without calling
+C10  -----  cancel Customer pressed 2
+C11  T1/16  fill   Next pre-approved standby
+--- english ---
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Key or Enter for silence > What appliance problem, address landmark and preferred slot (09/11/14/16)? > RepairFlow AI  |  IST 2026-12-29 output\fff07231fa114de5b6e0e94d6bcdd87e.json
+{
+  "customer": 1,
+  "key": "1",
+  "text": "AC leaking, near park, 09, inspection fee?",
+  "transcript": [
+    "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "1",
+    "Thanks for confirming. What appliance problem, address landmark and preferred slot (09/11/14/16)?",
+    "AC leaking, near park, 09, inspection fee?",
+    "Inspection costs INR 250.",
+    "Booked T1/09"
+  ],
+  "extracted": {
+    "problem": "ac leaking",
+    "landmark": "near park",
+    "slot": "09",
+    "unclear": false
+  },
+  "source": "inspection",
+  "answer": "Inspection costs INR 250.",
+  "action": "book",
+  "reason": "Confirmed original slot"
+}
+C01  T1/09  book   Confirmed original slot
+--- hindi ---
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Key or Enter for silence > What appliance problem, address landmark and preferred slot (09/11/14/16)? > RepairFlow AI  |  IST 2026-12-29 output\b01591a434864fc3aae4c0ae23591d98.json
+{
+  "customer": 1,
+  "key": "3",
+  "text": "फ्रिज खराब, मंदिर के पास, शाम",
+  "transcript": [
+    "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "3",
+    "Let's check another time. What appliance problem, address landmark and preferred slot (09/11/14/16)?",
+    "फ्रिज खराब, मंदिर के पास, शाम",
+    "Booked T2/16"
+  ],
+  "extracted": {
+    "problem": "फ्रिज खराब",
+    "landmark": "मंदिर के पास",
+    "slot": "16",
+    "unclear": false
+  },
+  "source": "",
+  "answer": "",
+  "action": "book",
+  "reason": "Moved to available slot"
+}
+C01  T2/16  book   Moved to available slot
+C11  T1/09  fill   Next pre-approved standby
+--- traces ---
+[
+  {
+    "name": "RepairFlow booking attempt",
+    "status": "success",
+    "result": "Confirmed original slot"
+  },
+  {
+    "name": "RepairFlow booking attempt",
+    "status": "error",
+    "result": "ValueError: Booking declined: Invalid key"
+  }
+]
+--- normal ---
+RepairFlow AI  |  IST 2026-12-29 output\57d67e1e45d74f89851fcce9d4f23039.json
+C01  T1/09  book   Confirmed original slot
+C02  T2/09  hold   Invalid key
+C03  T3/09  hold   No answer
+C04  T1/11  hold   Availability uncertain or changed
+C05  T2/11  hold   Availability uncertain or changed
+C06  T3/11  hold   Requested slot full
+C07  T1/14  hold   Urgent hazard
+C08  T2/14  hold   I don't know that answer
+C09  T3/14  hold   Contact blocked, review visit without calling
+C10  -----  cancel Customer pressed 2
+C11  T1/16  fill   Next pre-approved standby
+[('T1', 9, 1, 'book'), ('T1', 11, 4, 'hold'), ('T1', 14, 7, 'hold'), ('T1', 16, 11, 'fill'), ('T2', 9, 2, 'hold'), ('T2', 11, 5, 'hold'), ('T2', 14, 8, 'hold'), ('T3', 9, 3, 'hold'), ('T3', 11, 6, 'hold'), ('T3', 14, 9, 'hold')]
+{'_id': '57d67e1e45d74f89851fcce9d4f23039-1', 'customer': 1, 'key': '1', 'text': 'AC not cooling, near Park, 09, inspection fee?', 'transcript': ['Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.', '1', 'Thanks for confirming. What appliance problem, address landmark and preferred slot (09/11/14/16)?', 'AC not cooling, near Park, 09, inspection fee?', 'Inspection costs INR 250.', 'Booked T1/09'], 'extracted': {'problem': 'ac not cooling', 'landmark': 'near park', 'slot': '09', 'unclear': False}, 'source': 'inspection', 'answer': 'Inspection costs INR 250.', 'action': 'book', 'reason': 'Confirmed original slot', 'day': '2026-12-29', 'position': 'T1/09'}
+Human queue [2, 3, 4, 5, 6, 7, 8, 9]
+--- query ---
+ tech | slot | customer | status
+------+------+----------+--------
+ T1   |    9 |        1 | book
+ T1   |   11 |        4 | hold
+ T1   |   14 |        7 | hold
+ T1   |   16 |       11 | fill
+ T2   |    9 |        2 | hold
+ T2   |   11 |        5 | hold
+ T2   |   14 |        8 | hold
+ T3   |    9 |        3 | hold
+ T3   |   11 |        6 | hold
+ T3   |   14 |        9 | hold
+(10 rows)
+
+--- checks ---
+PASS T1 schedule, standby promotion and ten daily calls
+PASS final_schedule_pkey duplicate rejected and rollback verified
+PASS final_schedule_day_customer_key duplicate rejected and rollback verified
+PASS MongoDB document and eight handoffs
+--- recovery ---
+PASS expected ServerSelectionTimeoutError
+RepairFlow AI  |  IST 2026-12-29 output\f9eced44f79e4bad93d75934bef794b9.json
+C01  T1/09  book   Confirmed original slot
+C02  T2/09  hold   Invalid key
+C03  T3/09  hold   No answer
+C04  T1/11  hold   Availability uncertain or changed
+C05  T2/11  hold   Availability uncertain or changed
+C06  T3/11  hold   Requested slot full
+C07  T1/14  hold   Urgent hazard
+C08  T2/14  hold   I don't know that answer
+C09  T3/14  hold   Contact blocked, review visit without calling
+C10  -----  cancel Customer pressed 2
+C11  T1/16  fill   Next pre-approved standby
+[('T1', 9, 1, 'book'), ('T1', 11, 4, 'hold'), ('T1', 14, 7, 'hold'), ('T1', 16, 11, 'fill'), ('T2', 9, 2, 'hold'), ('T2', 11, 5, 'hold'), ('T2', 14, 8, 'hold'), ('T3', 9, 3, 'hold'), ('T3', 11, 6, 'hold'), ('T3', 14, 9, 'hold')]
+
+{'_id': 'f9eced44f79e4bad93d75934bef794b9-1', 'customer': 1, 'key': '1', 'text': 'AC not cooling, near Park, 09, inspection fee?', 'transcript': ['Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.', '1', 'Thanks for confirming. What appliance problem, address landmark and preferred slot (09/11/14/16)?', 'AC not cooling, near Park, 09, inspection fee?', 'Inspection costs INR 250.', 'Booked T1/09'], 'extracted': {'problem': 'ac not cooling', 'landmark': 'near park', 'slot': '09', 'unclear': False}, 'source': 'inspection', 'answer': 'Inspection costs INR 250.', 'action': 'book', 'reason': 'Confirmed original slot', 'day': '2026-12-29', 'position': 'T1/09'}
+Human queue [2, 3, 4, 5, 6, 7, 8, 9]
+
+{'_id': 'f9eced44f79e4bad93d75934bef794b9-1', 'customer': 1, 'key': '1', 'text': 'AC not cooling, near Park, 09, inspection fee?', 'transcript': ['Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.', '1', 'Thanks for confirming. What appliance problem, address landmark and preferred slot (09/11/14/16)?', 'AC not cooling, near Park, 09, inspection fee?', 'Inspection costs INR 250.', 'Booked T1/09'], 'extracted': {'problem': 'ac not cooling', 'landmark': 'near park', 'slot': '09', 'unclear': False}, 'source': 'inspection', 'answer': 'Inspection costs INR 250.', 'action': 'book', 'reason': 'Confirmed original slot', 'day': '2026-12-29', 'position': 'T1/09'}
+Human queue [2, 3, 4, 5, 6, 7, 8, 9]
+
+PASS expected Snapshot does not match committed calls
+
+--- resume ---
+PASS expected Snapshot does not match committed calls
+
+PASS expected UniqueViolation
+RepairFlow AI  |  IST 2026-12-29 output\5c307ad7e0d84dc18e87ace2e6ed534d.json
+C01  T1/09  book   Confirmed original slot
+C02  T2/09  hold   Invalid key
+C03  T3/09  hold   No answer
+C04  T1/11  hold   Availability uncertain or changed
+C05  T2/11  hold   Availability uncertain or changed
+C06  T3/11  hold   Requested slot full
+C07  T1/14  hold   Urgent hazard
+C08  T2/14  hold   I don't know that answer
+C09  T3/14  hold   Contact blocked, review visit without calling
+C10  -----  cancel Customer pressed 2
+C11  T1/16  fill   Next pre-approved standby
+
+PASS T1 schedule, standby promotion and ten daily calls
+PASS final_schedule_pkey duplicate rejected and rollback verified
+PASS final_schedule_day_customer_key duplicate rejected and rollback verified
+PASS MongoDB document and eight handoffs

@@ -74,15 +74,15 @@ Run python traces.py first. run_pair sets the tracing mode and capture records e
 
 **What would you improve first?** Check persistent consent before every dial, add real staff acknowledgements and commit before sending confirmation. Then measure false bookings, missed hazards and unnecessary handoffs separately.
 
-### Where to pause the three-minute database demo
+### Where to pause the Windows demo
 
 | Time | What to explain |
 |---|---|
-| 01:36–02:00 | Six SQL tables and two uniqueness constraints. Explain the rollback check. |
-| 02:00–02:24 | The India-time date predicate selects tomorrow. Ordering by technician and slot preserves each individual visit. |
-| 02:24–02:36 | Compare the raw transcript, extracted fields and decision in the saved MongoDB document. |
-| 02:36–02:48 | The human flag and service day identify the eight handoffs. |
-| 02:48–03:00 | Distinguish the offline run summaries from the two dashboard URLs. See [hosted capture steps](README.md#capture-the-two-hosted-traces). |
+| 00:00–01:00 | Explain the graph and compare the English confirmation with the Hindi move. |
+| 01:00–01:45 | Walk through eight holds and one cancellation. Why does C11 get a slot? |
+| 01:45–02:15 | Read the T1 query and explain each uniqueness constraint and rollback. |
+| 02:15–02:45 | Inspect the eight handoffs. Explain how database.replay checks the original snapshot and repeats only the Mongo write. |
+| 02:45–03:00 | Distinguish the offline summaries from the two pending dashboard URLs. See [hosted capture steps](README.md#capture-the-two-hosted-traces). |
 
 ### Personal review checklist
 

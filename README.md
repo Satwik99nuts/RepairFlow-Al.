@@ -4,12 +4,14 @@ A text simulation for tomorrow’s appliance visits. All customers are invented 
 
 ## What to inspect
 
+Start with the [Windows audit and submission checklist](AUDIT.md) and [three-minute captioned demo](demo-windows.mp4). The Windows rerun used synthetic data on 28 December 2026. The original Linux artifacts remain available for comparison.
+
 | Requirement | Entry point | Evidence |
 |---|---|---|
-| Keypad, details, FAQ, human review | python main.py --call | [Full mock day](example.json) |
+| Keypad, details, FAQ, human review | python main.py --call | [Full mock day](example-windows.json) |
 | Schedule and FIFO backfill | python main.py | [Flow and integration design](DESIGN.md) |
-| Eight edge cases and bilingual extraction | python -m pytest -v | [24 checks](tests.txt) and [10 samples](samples.jsonl) |
-| Reservations and audit trail | python main.py --db then python check_db.py | [Server results](db-results.txt) |
+| Eight edge cases and bilingual extraction | python -m pytest -v | [46 Windows checks](windows-results.txt) and [10 samples](samples.jsonl) |
+| Reservations and audit trail | python main.py --db then python check_db.py | [Windows queries and recovery](windows-results.txt) |
 | Local trace summaries | python traces.py | [Success and error](local-traces.json) |
 | Hosted LangSmith links | python traces.py --hosted | Pending authorized workspace |
 
@@ -40,7 +42,7 @@ python -m pytest -v
 python traces.py
 ```
 
-The batch deliberately concentrates eight exceptional calls in one day. See example.json for the complete output. Interactive mode replaces only customer 1's call and leaves nine pending reservations. Press Enter for silence or type a key or opt-out. For 1 or 3 enter one line such as “AC leaking, near park, 09” or “फ्रिज खराब, मंदिर के पास, शाम”. Try “AC leaking near park at 16” or “फ्रिज खराब है मंदिर के पास शाम”. Comma-separated clauses and explicit 09, 11, 14 or 16 are most reliable. A bare address number such as “near gate 09” is insufficient to choose a time. The rule set covers common phrases only. Use mock details exclusively. Each invocation creates an independent snapshot in output/. Times are IST. A hold reserves capacity but must never be dispatched automatically. Standbys are assumed pre-approved for any released slot.
+The batch deliberately concentrates eight exceptional calls in one day. See example-windows.json for the complete output. Interactive mode replaces only customer 1's call and leaves nine pending reservations. Press Enter for silence or type a key or opt-out. For 1 or 3 enter one line such as “AC leaking, near park, 09” or “फ्रिज खराब, मंदिर के पास, शाम”. Try “AC leaking near park at 16” or “फ्रिज खराब है मंदिर के पास शाम”. Comma-separated clauses and explicit 09, 11, 14 or 16 are most reliable. A bare address number such as “near gate 09” is insufficient to choose a time. The rule set covers common phrases only. Use mock details exclusively. Each invocation creates an independent snapshot in output/. Times are IST. A hold reserves capacity but must never be dispatched automatically. Standbys are assumed pre-approved for any released slot.
 
 ## Database demo
 
@@ -75,6 +77,8 @@ The CLI executes schema.sql and tomorrow.sql, prints the board ordered by techni
 
 PostgreSQL enforces the reservation and customer uniqueness rules even when writers race. A connection context commits all SQL changes together or rolls them back. MongoDB keeps variable-length transcripts and nested extraction and decision fields together for review. SQL also keeps call payloads for recovery. The two databases do not share an atomic transaction. An audit failure requires replay of the saved documents with the same run/customer IDs. There is no automatic retry worker.
 
+If SQL committed and MongoDB failed, restore MongoDB connectivity and use the original trusted snapshot path printed by the failed run. Replace RUN_ID in `python database.py --replay output/RUN_ID.json`. This compares the call payloads and board with SQL before repeating Mongo upserts. Keep the snapshot intact because standby logs exist only in the snapshot until MongoDB succeeds. Repeating `main.py --db` creates a different run and conflicts with the existing day.
+
 ## Trace privacy
 
 The default python traces.py captures two parent summaries locally via the LangSmith SDK. A regression test blocks socket connections and DNS during this command. Keep LOCAL_MODEL and global tracing variables unset for the offline demo. Hosted mode enables child spans, including mock transcripts. Configure tracing only in the shell used for that run.
@@ -82,7 +86,7 @@ The default python traces.py captures two parent summaries locally via the LangS
 ## Optional runs
 
 * Local inference: install langchain-ollama separately, run Ollama locally with a previously downloaded JSON-capable model and set LOCAL_MODEL to its local tag. The prompt and parser stay the same. The default FakeListLLM returns rule-generated JSON. This tests wiring and policy, not general language intelligence. Retrieval matches a short bilingual FAQ by pattern and injects the fact into the extraction prompt. The response copies the retrieved sentence verbatim to avoid invented prices.
-* Verified on Linux with Python 3.12, standalone PostgreSQL and MongoDB 7, including a forced duplicate and rollback. See tests.txt. Windows, Docker Compose, Ollama and hosted traces remain unverified.
+* Windows verification used Python 3.12.10, PostgreSQL 18.6 and MongoDB 7.0.26. Original Linux results are in tests.txt and db-results.txt. Docker Compose, Ollama and hosted traces remain unverified.
 
 ## Capture the two hosted traces
 
