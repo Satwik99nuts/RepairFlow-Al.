@@ -2,7 +2,7 @@
 
 28 December 2026 · Windows · synthetic service day 29 December IST
 
-**Pending submission.** The Windows demo and database checks passed. The two hosted parent URLs are missing. On 29 December the supplied GitHub repository was connected and its main branch matched the reported baseline commit `eafd48165b8a5bc8ce7bb6fa497567a667e7650a`. No telephone call, hosted tracing or recruiter submission was made.
+**29 December update.** The clean checkout matched GitHub main at `59bf1b8` before the documentation and video edits. All 46 tests passed again on Python 3.12.10. Both public AWS parent runs were readable without signing in. The public queries returned only the parents, so child spans remain unverified. No live model or telephone service was used.
 
 OpenAI Codex assisted with the original implementation and this review, code changes, tests, documentation and captioned demo. The candidate should explain the design and distinguish personal checks from automated checks.
 
@@ -17,8 +17,8 @@ OpenAI Codex assisted with the original implementation and this review, code cha
 | 5. SQL and MongoDB | PASS | [Six tables and constraints](schema.sql), [ordered query](tomorrow.sql), [save and replay](database.py), [T1, rollback and Mongo checks](check_db.py), [document and results](windows-results.txt). |
 | 6. Eight required cases | PASS | [DEMO](main.py) and [test_required](test_flow.py) exercise the full day. The [snapshot](example-windows.json) contains inputs, reasons, transcripts and assignments. |
 | 7. Examples and design | PASS | [Ten JSONL examples](samples.jsonl) and [one-page design](DESIGN.md) cover flow, proposed APIs, webhook, tables and failures. No training. |
-| 8. Submission package | PARTIAL | [Setup](README.md), [review guide](REVIEW.md), [Windows results](windows-results.txt) and [180-second captioned demo](demo-windows.mp4) are local. The two hosted links are outstanding. |
-| 8a. Hosted success and error | FAIL | No authorized upload or verified URLs. [traces.py](traces.py) ran offline only. The second parent deliberately raises after a handled invalid key. |
+| 8. Submission package | PASS | [Setup and public traces](README.md#what-to-inspect), [review guide](REVIEW.md), [Windows results](windows-results.txt) and [180-second captioned demo](demo-windows.mp4). The database examples start at 01:45. |
+| 8a. Hosted success and error | PASS | In repairflow-demo, key 1 confirmed C01 at T1/09. Key 7 caused [the wrapper](traces.py) to raise `Booking declined: Invalid key` after the graph declined the booking. |
 
 ## What changed
 

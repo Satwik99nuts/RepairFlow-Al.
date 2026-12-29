@@ -13,7 +13,7 @@ Start with the [Windows audit and submission checklist](AUDIT.md) and [three-min
 | Eight edge cases and bilingual extraction | python -m pytest -v | [46 Windows checks](windows-results.txt) and [10 samples](samples.jsonl) |
 | Reservations and audit trail | python main.py --db then python check_db.py | [Windows queries and recovery](windows-results.txt) |
 | Local trace summaries | python traces.py | [Success and error](local-traces.json) |
-| Hosted LangSmith links | python traces.py --hosted | Pending authorized workspace |
+| Hosted LangSmith traces | AWS · repairflow-demo | [Confirmed T1/09](https://aws.smith.langchain.com/public/c9d777d4-9bfe-4665-8a72-6d3f16fa2208/r/01a2c0ef-4bdb-73e7-9b55-cdbf361089a2?start_time=2026-12-29T08%3A33%3A57.723281Z) · [Intentional invalid-key error](https://aws.smith.langchain.com/public/487a73e4-499b-4b05-9ae9-02f2b6ae3922/r/01a2c0ef-4c87-7d1d-9b71-b81e365f663a?start_time=2026-12-29T08%3A33%3A57.89549Z) |
 
 ## Run from this directory
 
@@ -86,11 +86,13 @@ The default python traces.py captures two parent summaries locally via the LangS
 ## Optional runs
 
 * Local inference: install langchain-ollama separately, run Ollama locally with a previously downloaded JSON-capable model and set LOCAL_MODEL to its local tag. The prompt and parser stay the same. The default FakeListLLM returns rule-generated JSON. This tests wiring and policy, not general language intelligence. Retrieval matches a short bilingual FAQ by pattern and injects the fact into the extraction prompt. The response copies the retrieved sentence verbatim to avoid invented prices.
-* Windows verification used Python 3.12.10, PostgreSQL 18.6 and MongoDB 7.0.26. Original Linux results are in tests.txt and db-results.txt. Docker Compose, Ollama and hosted traces remain unverified.
+* Windows verification used Python 3.12.10, PostgreSQL 18.6 and MongoDB 7.0.26. Original Linux results are in tests.txt and db-results.txt. Docker Compose and Ollama remain unverified.
 
 ## Capture the two hosted traces
 
-1. Start a fresh terminal in this directory and activate the virtual environment. Leave LOCAL_MODEL unset. Run `python traces.py` first. Expect one success and one invalid-key error. These are local summaries only.
+Reviewers can open both public links [above](#what-to-inspect) without an API key. Both runs used synthetic inputs and FakeListLLM. The steps below are optional for reproducing the upload.
+
+1. Start a fresh terminal in this directory and activate the virtual environment. Leave LOCAL_MODEL unset. Run `python traces.py` first. Expect one success and one invalid-key error. These are local summaries only. For this AWS workspace, set `$env:LANGSMITH_ENDPOINT="https://aws.api.smith.langchain.com"` in PowerShell before the hosted run.
 2. Use an authorized [LangSmith workspace](https://smith.langchain.com/) with available free quota. In **Settings → API Keys**, create a personal access token with the intended default workspace, if permitted. Follow [LangSmith’s key instructions](https://docs.langchain.com/langsmith/create-account-api-key). Stop if billing, a new account or additional permission is required.
 3. In a private interactive terminal, run the command below. It starts `python traces.py --hosted` in a child process with the required environment. Enter the key only at the hidden prompt. Never paste it into chat, the command itself, Git or a recording. Use your workspace’s configured endpoint if outside the default region.
 

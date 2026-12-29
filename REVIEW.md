@@ -82,7 +82,7 @@ Run python traces.py first. run_pair sets the tracing mode and capture records e
 | 01:00–01:45 | Walk through eight holds and one cancellation. Why does C11 get a slot? |
 | 01:45–02:15 | Read the T1 query and explain each uniqueness constraint and rollback. |
 | 02:15–02:45 | Inspect the eight handoffs. Explain how database.replay checks the original snapshot and repeats only the Mongo write. |
-| 02:45–03:00 | Distinguish the offline summaries from the two pending dashboard URLs. See [hosted capture steps](README.md#capture-the-two-hosted-traces). |
+| 02:45–03:00 | Open the [two public parent runs](README.md#what-to-inspect). Show the booked T1/09 transcript and explain why key 7 produces a red parent after a handled decline. |
 
 ### Personal review checklist
 
